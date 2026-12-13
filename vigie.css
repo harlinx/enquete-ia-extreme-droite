@@ -1403,3 +1403,4 @@ html.dark .fx-search svg *{stroke:#ddd}
 #os .ends>div{background:var(--surf);color:var(--txt)}
 #os .ends h4{color:var(--txt)!important}
 #os .ends p{color:var(--mut)!important}
+#os .mx p.m0{margin:0;font-size:inherit;line-height:inherit;color:inherit}
