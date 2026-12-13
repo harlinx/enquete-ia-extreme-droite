@@ -261,9 +261,23 @@
    <div class="xstatus"><span>Démarche · étapes · choix · difficultés · limites</span></div>
   </section>
   <section class="xwin" id="w-corpus" data-app="corpus" hidden>
-   <div class="xbar"><svg viewBox="0 0 32 32"><rect x="5" y="3" width="22" height="27" rx="2" fill="#c9c1a9" stroke="#7d7460" stroke-width="1.2"/><rect x="7.5" y="6" width="17" height="6.5" rx="1" fill="#efe9d6" stroke="#7d7460"/><rect x="7.5" y="14.5" width="17" height="6.5" rx="1" fill="#efe9d6" stroke="#7d7460"/><rect x="7.5" y="23" width="17" height="5" rx="1" fill="#efe9d6" stroke="#7d7460"/><rect x="13.5" y="8.5" width="5" height="1.6" rx=".8" fill="#7d7460"/><rect x="13.5" y="17" width="5" height="1.6" rx=".8" fill="#7d7460"/><rect x="10" y="4.3" width="7" height="3.2" fill="#fff" stroke="#e5382c" stroke-width=".8"/></svg><span class="xt">Corpus</span><button class="xbtn min" type="button" data-wact="min" aria-label="Réduire"><svg viewBox="0 0 10 10"><rect x="1.5" y="7" width="5" height="1.8" fill="#fff"/></svg></button><button class="xbtn max" type="button" data-wact="max" aria-label="Agrandir"><svg viewBox="0 0 10 10"><rect x="1.3" y="1.3" width="7.4" height="7.4" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="1.3" y="1.3" width="7.4" height="2" fill="#fff"/></svg></button><button class="xbtn close" type="button" data-wact="close" aria-label="Fermer"><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+   <div class="xbar"><svg viewBox="0 0 32 32"><rect x="5" y="3" width="22" height="27" rx="2" fill="#c9c1a9" stroke="#7d7460" stroke-width="1.2"/><rect x="7.5" y="6" width="17" height="6.5" rx="1" fill="#efe9d6" stroke="#7d7460"/><rect x="7.5" y="14.5" width="17" height="6.5" rx="1" fill="#efe9d6" stroke="#7d7460"/><rect x="7.5" y="23" width="17" height="5" rx="1" fill="#efe9d6" stroke="#7d7460"/><rect x="13.5" y="8.5" width="5" height="1.6" rx=".8" fill="#7d7460"/><rect x="13.5" y="17" width="5" height="1.6" rx=".8" fill="#7d7460"/><rect x="10" y="4.3" width="7" height="3.2" fill="#fff" stroke="#e5382c" stroke-width=".8"/></svg><span class="xt">Corpus · Explorateur de fichiers</span><button class="xbtn min" type="button" data-wact="min" aria-label="Réduire"><svg viewBox="0 0 10 10"><rect x="1.5" y="7" width="5" height="1.8" fill="#fff"/></svg></button><button class="xbtn max" type="button" data-wact="max" aria-label="Agrandir"><svg viewBox="0 0 10 10"><rect x="1.3" y="1.3" width="7.4" height="7.4" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="1.3" y="1.3" width="7.4" height="2" fill="#fff"/></svg></button><button class="xbtn close" type="button" data-wact="close" aria-label="Fermer"><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
    <div class="xmenu" aria-hidden="true"><span>Fichier</span><span>Édition</span><span>Affichage</span><span>Aide</span></div>
-   <div class="xbody"><div class="pad"><div class="csvbar"><button class="btn" type="button" data-csv>Télécharger le corpus (CSV)</button><span>Fichier ouvert, séparateur point-virgule, mêmes champs que le dictionnaire de la documentation. Les liens des comptes de particuliers n’y figurent pas.</span></div>
+   <div class="xbody"><div class="fx">
+ <div class="fx-tabs" aria-hidden="true"><span class="fx-file">Fichier</span><span class="on">Accueil</span><span>Partage</span><span>Affichage</span></div>
+ <div class="fx-rib" role="toolbar" aria-label="Commandes">
+  <div class="fx-grp"><div class="fx-btns"><button type="button" data-fx="open" class="big"><svg viewBox="0 0 32 32"><circle cx="15" cy="16" r="11" fill="#3d8ee8"/><path d="M15 5c-4 3-6 7-6 11s2 8 6 11M15 5c4 3 6 7 6 11s-2 8-6 11M4 16h22M6 10h18M6 22h18" fill="none" stroke="#bfe0ff" stroke-width="1.2"/><circle cx="15" cy="16" r="11" fill="none" stroke="#1d5bb8" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="15" ry="5.5" fill="none" stroke="#ffb02b" stroke-width="2.2" transform="rotate(-25 16 16)"/></svg><span>Ouvrir</span></button><button type="button" data-fx="props" class="big"><svg viewBox="0 0 32 32"><path d="M5 4h16a4 4 0 014 4v20H9a4 4 0 01-4-4z" fill="#2f6fd6"/><path d="M9 24h16v4H9a2 2 0 010-4z" fill="#fff" stroke="#1e4fa8"/><text x="15" y="19" font-family="Tahoma,Verdana,sans-serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">?</text></svg><span>Propriétés</span></button><button type="button" data-fx="copy" class="big"><svg viewBox="0 0 32 32"><path d="M7 2h13l6 6v22H7z" fill="#fff" stroke="#6b7a99" stroke-width="1.4"/><path d="M20 2v6h6" fill="#dfe7f5" stroke="#6b7a99" stroke-width="1.4" stroke-linejoin="round"/><rect x="7.7" y="2.7" width="11.6" height="3" fill="#5f9be8"/><g fill="#555"><rect x="10" y="12" width="13" height="1.2"/><rect x="10" y="15.5" width="13" height="1.2"/><rect x="10" y="19" width="13" height="1.2"/><rect x="10" y="22.5" width="9" height="1.2"/></g></svg><span>Copier le chemin d’accès</span></button></div><small>Ouvrir</small></div>
+  <div class="fx-grp"><div class="fx-btns"><button type="button" data-csv class="big"><svg viewBox="0 0 32 32"><rect x="5" y="3" width="22" height="27" rx="2" fill="#c9c1a9" stroke="#7d7460" stroke-width="1.2"/><rect x="7.5" y="6" width="17" height="6.5" rx="1" fill="#efe9d6" stroke="#7d7460"/><rect x="7.5" y="14.5" width="17" height="6.5" rx="1" fill="#efe9d6" stroke="#7d7460"/><rect x="7.5" y="23" width="17" height="5" rx="1" fill="#efe9d6" stroke="#7d7460"/><rect x="13.5" y="8.5" width="5" height="1.6" rx=".8" fill="#7d7460"/><rect x="13.5" y="17" width="5" height="1.6" rx=".8" fill="#7d7460"/><rect x="10" y="4.3" width="7" height="3.2" fill="#fff" stroke="#e5382c" stroke-width=".8"/></svg><span>Télécharger le corpus (CSV)</span></button></div><small>Données</small></div>
+  <div class="fx-grp"><div class="fx-btns"><button type="button" data-fxview="icons" class="big on"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="22" height="18" rx="1" fill="#fff" stroke="#6b7a99" stroke-width="1.2" transform="rotate(-8 14 16)"/><rect x="7" y="6" width="22" height="18" rx="1" fill="#fff" stroke="#6b7a99" stroke-width="1.2"/><rect x="9" y="8" width="18" height="12" fill="#7fb2f0"/><circle cx="23" cy="11" r="2" fill="#ffd34d"/><path d="M9 20l5-6 4 4 3-3 6 5z" fill="#3f8b3a"/></svg><span>Grandes icônes</span></button><button type="button" data-fxview="details" class="big"><svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="3" fill="#fff" stroke="#5b6b85" stroke-width="1.4"/><path d="M3 11h26M3 18h26M13 4v24" stroke="#c9d3e3" stroke-width="1.4"/><circle cx="8" cy="14.5" r="2" fill="#1f9d55"/><circle cx="8" cy="21.5" r="2" fill="#e0a43a"/><circle cx="8" cy="25.5" r="1.2" fill="#2a7be0"/><path d="M16 14.5h9M16 21.5h7" stroke="#5b6b85" stroke-width="1.6" stroke-linecap="round"/><path d="M5.5 7.5h5M16 7.5h9" stroke="#2a7be0" stroke-width="2" stroke-linecap="round"/></svg><span>Détails</span></button></div><small>Disposition</small></div>
+ </div>
+ <div class="fx-nav">
+  <button type="button" data-fx="back" aria-label="Précédent"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#3fae3f" stroke="#1f6b1f"/><path d="M13.5 6.5L8 12l5.5 5.5M8.5 12H17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-fx="fwd" aria-label="Suivant"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#3fae3f" stroke="#1f6b1f"/><path d="M10.5 6.5L16 12l-5.5 5.5M15.5 12H7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-fx="up" aria-label="Dossier parent">↑</button>
+  <div class="fx-crumb" aria-label="Emplacement"></div>
+  <label class="fx-search"><svg viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.6"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4.5 4.5" stroke-linecap="round"/></svg><input class="fx-q" type="search" placeholder="Rechercher dans Corpus" aria-label="Rechercher dans le corpus"></label>
+ </div>
+ <div class="fx-body"><nav class="fx-side" aria-label="Volet de navigation"></nav><div class="fx-main"></div><aside class="fx-props" hidden aria-label="Propriétés"></aside></div>
+</div>
+<div id="tpl-corpus" hidden><div class="pad"><div class="csvbar"><button class="btn" type="button" data-csv>Télécharger le corpus (CSV)</button><span>Fichier ouvert, séparateur point-virgule, mêmes champs que le dictionnaire de la documentation. Les liens des comptes de particuliers n’y figurent pas.</span></div>
   <button class="btn alt" type="button" data-act="back">← Retour</button>
   <div style="margin-top:1.125rem"><section class="sec" id="corpus"><div class="wrap">
  <h2>Le corpus</h2>
@@ -271,7 +285,7 @@
  <div id="groups" style="margin-top:22px"></div>
 </div></section>
 
-</div></div></div>
+</div></div></div></div>
    <div class="xstatus"><span>Pièces classées par cas · sources et archives</span></div>
   </section>
   <section class="xwin" id="w-doc" data-app="doc" hidden>
@@ -292,7 +306,7 @@
    <li><b>Photos des preuves</b> rassemble toutes les captures, avec leur numéro de pièce et la transformation appliquée.</li>
    <li><b>La matrice de preuve</b> relie chaque conclusion à son niveau (établi, probable, possible, inconnu), aux pièces qui la soutiennent et à ce qui manque.</li>
    <li><b>La chronologie</b> classe toutes les pièces datées du corpus ; les 48 heures clés sont datées à la minute.</li>
-   <li><b>Le corpus</b> se télécharge en CSV (bouton en haut de la fenêtre Corpus), avec les champs du dictionnaire ci-dessous.</li>
+   <li><b>Le corpus</b> s’ouvre dans un explorateur de fichiers (un dossier par cas, un fichier par pièce, avec ses propriétés) et se télécharge en CSV, avec les champs du dictionnaire ci-dessous.</li>
    <li><b>Accès direct</b> (écran de verrouillage ou menu démarrer) : tout le contenu sur une seule page, sans simulation, lisible au clavier et par les lecteurs d’écran.</li>
    <li><b>Le carnet</b> garde les pièces que vous avez ouvertes pendant le jeu.</li>
    <li>Dans le texte, une mention <code>[pièce 16]</code> s’ouvre sur la fiche de la pièce n° 16.</li>
@@ -322,7 +336,12 @@
    <li>Les comptes de particuliers sont désignés par une lettre : <b>A, B, C</b> pour les relais de l’image du couple, <b>E, F, G</b> pour les comptes qui reprennent le récit du Franprix dans la nuit du 18 au 19 octobre.</li>
   </ul>
 
-  <h3>Provenance et transformations des images</h3>
+  <h3>Nommage des fichiers du corpus</h3>
+  <p>Dans l’explorateur (icône Corpus), chaque pièce apparaît comme un fichier nommé selon la même règle : <code>P</code> + numéro sur deux chiffres, type de document, source, date de publication (à la minute quand elle est connue), puis l’extension. Exemple : <code>P16_post-x_bobstroudsnr_2026-10-19_1320.png</code>.</p>
+  <p>L’extension indique la forme sous laquelle la pièce est conservée : <code>.png</code> pour une capture d’écran, <code>.url</code> pour un lien vers la source ou son archive, <code>.txt</code> pour une fiche sans lien public (compte de particulier anonymisé, document consulté via l’université). Le volet « Propriétés » affiche les métadonnées de chaque fichier, avec les champs du dictionnaire ci-dessus.</p>
+
+  
+<h3>Provenance et transformations des images</h3>
   <p>Toutes les images du site sont des captures de publications réelles. Les captures d’origine restent dans notre corpus de travail ; celles du site ont subi les transformations suivantes, et aucune autre.</p>
   <table class="dict">
    <thead><tr><th>Image</th><th>Pièce</th><th>Transformation</th></tr></thead>
@@ -509,7 +528,7 @@ GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francis
    <span class="rel" title="Fiabilité de vos arbitrages avant publication"><svg viewBox="0 0 16 16"><path d="M8 1l6 2.5v4C14 11 11.5 13.8 8 15 4.5 13.8 2 11 2 7.5v-4z" fill="#6be36b" stroke="#fff" stroke-width="1"/><path d="M5 8l2 2 4-4" fill="none" stroke="#14501a" stroke-width="1.6"/></svg><span class="bar"><i id="relbar" style="width:100%"></i></span></span>
    <button type="button" data-act="fs" hidden title="Plein écran"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
    <span id="batt" class="batt" role="img" aria-label="Batterie"><i class="bshell"><i class="blevel"></i></i><b class="bbolt" aria-hidden="true"></b></span><button id="sndbtn" type="button" aria-label="Sons de l’interface"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#fff"/><path d="M11 5.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5M12.8 3.8c1.5 1.2 2.2 2.6 2.2 4.2s-.7 3-2.2 4.2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></button>
-   <span class="tico" title="Accès Internet" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"><path d="M1.5 6.2a9.5 9.5 0 0 1 13 0M3.7 8.6a6.3 6.3 0 0 1 8.6 0M5.9 11a3.1 3.1 0 0 1 4.2 0"/><circle cx="8" cy="13.2" r=".9" fill="#fff" stroke="none"/></svg></span>
+   <button id="wifibtn" type="button" aria-label="Réseau et Internet"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"><path d="M1.5 6.2a9.5 9.5 0 0 1 13 0M3.7 8.6a6.3 6.3 0 0 1 8.6 0M5.9 11a3.1 3.1 0 0 1 4.2 0"/><circle cx="8" cy="13.2" r=".9" fill="#fff" stroke="none"/></svg></button><div id="wifipanel" hidden></div>
    <span class="tclock"><span id="clock">23:41</span><small id="tdate"></small></span>
    <button id="themebtn" type="button" title="Mode clair / sombre" aria-label="Basculer le mode clair ou sombre"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
    <button id="notifbtn" type="button" title="Centre de notifications" aria-label="Centre de notifications"><svg viewBox="0 0 16 16"><path d="M2 2.5h12v8.5H9l-3 3v-3H2z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><path d="M4.5 5.5h7M4.5 8h5" stroke="#fff" stroke-width="1.1"/></svg><i id="nbadge" hidden>0</i></button>
@@ -1095,7 +1114,7 @@ function openPlain(){
    <nav class="pl-nav" aria-label="Sommaire">${PLAIN.map(([k,l])=>`<a href="#pl-${k}">${l}</a>`).join("")}</nav>
    <main class="pl-main">${PLAIN.map(([k,l])=>`<section id="pl-${k}" class="xbody pl-sec" aria-label="${l}"></section>`).join("")}</main>`;
   document.getElementById("os").append(pl);
-  PLAIN.forEach(([k])=>{const src=document.querySelector(`#w-${k} .xbody`),dst=pl.querySelector(`#pl-${k}`);const c=src.cloneNode(true);c.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));dst.append(...c.childNodes)});
+  PLAIN.forEach(([k])=>{const tpl=document.getElementById("tpl-"+k),src=tpl?(tpl.content||tpl):document.querySelector(`#w-${k} .xbody`),dst=pl.querySelector(`#pl-${k}`);const c=src.cloneNode(true);c.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));dst.append(...c.childNodes)});
   pl.querySelectorAll("#pl-chrono .pad").forEach(b=>renderChrono(b,"key"));
   pl.addEventListener("click",e=>{const a=e.target.closest(".pl-nav a");if(a){e.preventDefault();const t=pl.querySelector(a.getAttribute("href"));if(t){t.scrollIntoView({behavior:reduce?"auto":"smooth"});t.setAttribute("tabindex","-1");t.focus({preventScroll:true})}}});
  }
@@ -1107,6 +1126,199 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-plain]")){e.preventDefault();e.stopPropagation();openPlain();return}
  if(e.target.closest("[data-plainclose]")){const pl=document.getElementById("plain");pl.hidden=true;if(plainFrom==="lock"&&!loggedIn){$("#os").hidden=true;$("#login").hidden=false}}
 },true);
+
+/* ===== Corpus as a file explorer: one file per piece, named by our convention ===== */
+APPS.corpus="Corpus · Explorateur de fichiers";
+const FX=(()=>{
+ const root=document.querySelector("#w-corpus .fx");if(!root)return null;
+ const main=root.querySelector(".fx-main"),side=root.querySelector(".fx-side"),props=root.querySelector(".fx-props"),crumb=root.querySelector(".fx-crumb"),q=root.querySelector(".fx-q"),stat=document.querySelector("#w-corpus .xstatus span");
+ const CAP={};GAL.forEach(([k,pc],i)=>{if(pc&&!(pc in CAP))CAP[pc]={k,i}});
+ const TY=t=>{t=norm(t);return t.includes("post x")?"post-x":t.includes("facebook")?"post-fb":t.includes("instagram")?"post-insta":t.includes("verification")?"verif":t.includes("presse")?"presse":t.includes("scientifique")?"article-sci":t.includes("note de recherche")?"note":t.includes("rapport")?"rapport":t.includes("documentaire")?"documentaire":t.includes("video")?"video":t.includes("tribune")?"tribune":t.includes("revue")?"revue":t.includes("base de donnees")?"base":t.includes("photo")?"photo":t.includes("archive")?"archive":"article"};
+ const slug=s=>norm(s).replace(/^@/,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,26).replace(/-$/,"");
+ function dpart(s){let m;s=(s||"").trim();
+  if(m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2}))?$/))return `${m[3]}-${m[2]}-${m[1]}${m[4]?"_"+m[4]+m[5]:""}`;
+  if(m=s.match(/^(\d{2})\/(\d{4})$/))return `${m[2]}-${m[1]}`;
+  if(m=s.match(/^(\S+) (\d{4})$/))if(MOIS[m[1]])return `${m[2]}-${String(MOIS[m[1]]).padStart(2,"0")}`;
+  if(m=s.match(/^(\d{4})/))return m[1];return "sans-date"}
+ const ext=p=>CAP[p[0]]?"png":(p[9]||!p[7])?"txt":"url";
+ const fname=p=>`P${String(p[0]).padStart(2,"0")}_${TY(p[2])}_${slug(p[1].split(/[,«]/)[0])}_${dpart(p[4])}.${ext(p)}`;
+ const ACC=p=>p[9]===1?"Particulier anonymisé":p[9]===2?"Accès universitaire":"Public";
+ const FOLD='<svg viewBox="0 0 48 40"><path d="M2 7a3 3 0 0 1 3-3h13l4 4h21a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#e8a83a"/><path d="M2 13h44v22a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#f7c95c"/></svg>';
+ const DOC=(c,glyph)=>`<svg viewBox="0 0 40 48"><path d="M5 2h21l10 10v32a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#b9c0cc" stroke-width="1.5"/><path d="M26 2v10h10" fill="#e6e9ef" stroke="#b9c0cc" stroke-width="1.5"/>${glyph||""}<rect x="3" y="34" width="24" height="9" rx="2" fill="${c}"/></svg>`;
+ const GL={url:'<circle cx="20" cy="22" r="8" fill="#3d8ee8"/><ellipse cx="20" cy="22" rx="11" ry="4" fill="none" stroke="#ffb02b" stroke-width="1.6" transform="rotate(-25 20 22)"/>',txt:'<path d="M10 16h18M10 21h18M10 26h12" stroke="#8a93a6" stroke-width="1.8"/>',csv:'<path d="M9 15h22v14H9zM9 20h22M9 25h22M16 15v14M24 15v14" fill="none" stroke="#1f9d55" stroke-width="1.4"/>'};
+ const ICON=p=>{const e=ext(p);if(e==="png")return `<span class="fx-th"><img src="${SRC(CAP[p[0]].k)}" alt="" loading="lazy"></span>`;
+  return `<span class="fx-ic">${DOC(e==="url"?"#2a6fdb":"#7b8494",GL[e])}<b>${e.toUpperCase()}</b>${p[9]===1?'<i class="fx-lock" title="Lien non publié">🔒</i>':""}${TY(p[2])==="video"||TY(p[2])==="documentaire"?'<i class="fx-play">▶</i>':""}</span>`};
+ const st={path:"",hist:[""],hi:0,view:"icons",sel:null,sort:["n",1]};
+ const caseL=k=>CASL[k]||k;
+ function sideHTML(){return `<div class="fx-sg"><b>Accès rapide</b>
+   <button type="button" data-fxgo="">${ICONS.db}<span>Corpus</span></button>
+   <button type="button" data-open="matrice">${ICONS.matrix}<span>Matrice de preuve</span></button>
+   <button type="button" data-open="chrono">${ICONS.chrono}<span>Chronologie</span></button>
+   <button type="button" data-open="photos">${ICONS.photos}<span>Photos des preuves</span></button>
+   <button type="button" data-open="doc">${ICONS.help}<span>Documentation</span></button></div>
+  <div class="fx-sg"><b>Corpus</b>${CAS.map(([k,l])=>`<button type="button" data-fxgo="${k}" class="fx-tree">${FOLD}<span>${esc(l)}</span></button>`).join("")}
+   <button type="button" data-open="bin">${ICONS.bin}<span>Corbeille (32 à 44)</span></button></div>`}
+ function items(){
+  const t=norm(q.value.trim());
+  let r=t?P.filter(p=>norm(p[0]+" "+p[1]+" "+fname(p)+" "+p[4]+" "+p[2]).includes(t)):P.filter(p=>p[3]===st.path);
+  const [k,d]=st.sort;const key={n:p=>p[0],name:p=>fname(p),date:p=>(parseD(p[4])||{k:9e12}).k,type:p=>p[2],val:p=>p[6],acc:p=>ACC(p)}[k];
+  return r.slice().sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:a[0]-b[0])*d});
+ }
+ function tile(p){return `<button type="button" class="fx-f${st.sel===p[0]?" sel":""}" data-fxp="${p[0]}" title="${esc(p[1])}">${ICON(p)}<span class="fx-n">${esc(fname(p))}</span></button>`}
+ function render(){
+  const t=q.value.trim();
+  crumb.innerHTML=`<button type="button" data-fxgo="">${ICONS.db}Corpus</button>`+(t?`<span>›</span><b>Résultats pour « ${esc(t)} »</b>`:st.path?`<span>›</span><b>${esc(caseL(st.path))}</b>`:"");
+  root.querySelector('[data-fx="back"]').disabled=st.hi<=0;root.querySelector('[data-fx="fwd"]').disabled=st.hi>=st.hist.length-1;root.querySelector('[data-fx="up"]').disabled=!st.path&&!t;
+  side.querySelectorAll("[data-fxgo]").forEach(b=>b.classList.toggle("on",!t&&b.dataset.fxgo===st.path));
+  root.querySelectorAll("[data-fxview]").forEach(b=>b.classList.toggle("on",b.dataset.fxview===st.view));
+  let n=0;
+  if(!st.path&&!t){
+   n=CAS.length+2;
+   main.innerHTML=`<h4 class="fx-sec">Dossiers (${CAS.length})</h4><div class="fx-grid">${CAS.map(([k,l])=>{const c=P.filter(p=>p[3]===k);const th=c.find(p=>CAP[p[0]]);return `<button type="button" class="fx-f fx-d" data-fxgo="${k}"><span class="fx-ic fx-fold">${FOLD}${th?`<img src="${SRC(CAP[th[0]].k)}" alt="" loading="lazy">`:""}</span><span class="fx-n">${esc(l)}<small>${c.length} élément${c.length>1?"s":""}</small></span></button>`}).join("")}</div>
+    <h4 class="fx-sec">Fichiers (2)</h4><div class="fx-grid"><button type="button" class="fx-f" data-csv title="Télécharger le corpus en CSV"><span class="fx-ic">${DOC("#1f9d55",GL.csv)}<b>CSV</b></span><span class="fx-n">corpus_ia-extreme-droite_2026-12-13.csv</span></button><button type="button" class="fx-f" data-open="doc"><span class="fx-ic">${DOC("#7b8494",GL.txt)}<b>TXT</b></span><span class="fx-n">LISEZMOI.txt</span></button></div>`;
+  }else{
+   const r=items();n=r.length;
+   if(!r.length)main.innerHTML=`<p class="fx-empty">Aucun élément ne correspond à la recherche.</p>`;
+   else if(st.view==="icons")main.innerHTML=`<div class="fx-grid">${r.map(tile).join("")}</div>`;
+   else{const th=(k,l)=>`<th scope="col"><button type="button" data-fxsort="${k}">${l}${st.sort[0]===k?(st.sort[1]>0?" ▲":" ▼"):""}</button></th>`;
+    main.innerHTML=`<table class="fx-tab"><thead><tr>${th("name","Nom")}${th("date","Date")}${th("type","Type")}${th("val","Valeur probante")}${th("acc","Accès")}</tr></thead><tbody>${r.map(p=>`<tr class="${st.sel===p[0]?"sel":""}" data-fxp="${p[0]}" tabindex="0"><td><span class="fx-mini">${ext(p)==="png"?`<img src="${SRC(CAP[p[0]].k)}" alt="">`:DOC(ext(p)==="url"?"#2a6fdb":"#7b8494",GL[ext(p)])}</span>${esc(fname(p))}</td><td>${esc(p[4]||"—")}</td><td>${esc(p[2])}</td><td>${esc(VALC[p[6]]||"")}</td><td>${ACC(p)}</td></tr>`).join("")}</tbody></table>`}
+  }
+  stat.textContent=`${n} élément${n>1?"s":""}`+(st.sel?" · 1 élément sélectionné":"");
+ }
+ function showProps(n){
+  const p=BY[n];if(!p){props.hidden=true;return}
+  const c=CAP[n],link=p[9]===1?"":[p[7],p[8]].filter(Boolean);
+  props.hidden=false;
+  props.innerHTML=`<button type="button" class="fx-x" data-fxclose aria-label="Fermer les propriétés">×</button>
+   <div class="fx-pv">${c?`<img src="${SRC(c.k)}" alt="${esc(ALT(c.k))}">`:`<span class="fx-ic">${DOC(ext(p)==="url"?"#2a6fdb":"#7b8494",GL[ext(p)])}</span>`}</div>
+   <h4>${esc(fname(p))}</h4>
+   <dl><dt>N°</dt><dd>${p[0]}</dd><dt>Titre</dt><dd>${esc(p[1])}</dd><dt>Type</dt><dd>${esc(p[2])}</dd><dt>Cas</dt><dd>${esc(caseL(p[3]))}</dd><dt>Date</dt><dd>${esc(p[4]||"inconnue")}</dd><dt>Rôle</dt><dd>${esc(p[5])}</dd><dt>Valeur probante</dt><dd>${esc(VALC[p[6]]||"")}</dd><dt>Source / archive</dt><dd>${link&&link.length?link.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,"").slice(0,46))}…</a>`).join("<br>"):p[9]===1?"Lien conservé dans notre corpus de travail, non publié":p[9]===2?"Document consulté via l’université":"—"}</dd><dt>Accès</dt><dd>${ACC(p)}</dd><dt>Emplacement</dt><dd>Corpus\\${esc(caseL(p[3]))}</dd></dl>
+   <div class="fx-act">${link&&link.length?`<button type="button" class="btn" data-fxopen="${p[0]}">Ouvrir dans Orbite</button>`:""}${c?`<button type="button" class="btn" data-fxgal="${c.i}">Voir la capture</button>`:""}<button type="button" class="btn" data-fxcopy="${p[0]}">Copier le chemin d’accès</button></div>`;
+ }
+ function go(path,push=true){q.value="";st.path=path;st.sel=null;props.hidden=true;if(push){st.hist=st.hist.slice(0,st.hi+1);st.hist.push(path);st.hi=st.hist.length-1}render();main.scrollTop=0}
+ function openPiece(n){const p=BY[n];if(!p)return;if(p[9]!==1&&(p[7]||p[8])){brPiece(n);openApp("browser")}else if(CAP[n]){openApp("photos");galShow(CAP[n].i)}else showProps(n)}
+ side.innerHTML=sideHTML();
+ root.addEventListener("click",e=>{
+  const g=e.target.closest("[data-fxgo]");if(g){go(g.dataset.fxgo);return}
+  const a=e.target.closest("[data-fx]");if(a){const k=a.dataset.fx;
+   if(k==="back"&&st.hi>0){st.hi--;go(st.hist[st.hi],false)}else if(k==="fwd"&&st.hi<st.hist.length-1){st.hi++;go(st.hist[st.hi],false)}else if(k==="up")go("");
+   else if(k==="props"){if(st.sel)showProps(st.sel)}else if(k==="open"){if(st.sel)openPiece(st.sel)}else if(k==="copy"){if(st.sel)copyPath(st.sel)}
+   return}
+  const v=e.target.closest("[data-fxview]");if(v){st.view=v.dataset.fxview;render();return}
+  const s=e.target.closest("[data-fxsort]");if(s){const k=s.dataset.fxsort;st.sort=[k,st.sort[0]===k?-st.sort[1]:1];render();return}
+  const f=e.target.closest("[data-fxp]");if(f){st.sel=+f.dataset.fxp;render();showProps(st.sel);return}
+  if(e.target.closest("[data-fxclose]")){props.hidden=true;return}
+  const o=e.target.closest("[data-fxopen]");if(o){openPiece(+o.dataset.fxopen);return}
+  const ga=e.target.closest("[data-fxgal]");if(ga){openApp("photos");galShow(+ga.dataset.fxgal);return}
+  const cp=e.target.closest("[data-fxcopy]");if(cp){copyPath(+cp.dataset.fxcopy);return}
+  if(e.target===main||e.target.classList.contains("fx-grid")){st.sel=null;props.hidden=true;render()}
+ });
+ root.addEventListener("dblclick",e=>{const f=e.target.closest("[data-fxp]");if(f)openPiece(+f.dataset.fxp)});
+ root.addEventListener("keydown",e=>{const f=e.target.closest("[data-fxp]");if(f&&e.key==="Enter"&&f.tagName==="TR"){openPiece(+f.dataset.fxp)}});
+ q.addEventListener("input",()=>{st.sel=null;props.hidden=true;render()});
+ function copyPath(n){const p=BY[n];const path=`Corpus\\${caseL(p[3])}\\${fname(p)}`;
+  const done=()=>{stat.textContent="Chemin d’accès copié : "+path};
+  try{navigator.clipboard.writeText(path).then(done,done)}catch(_){done()}}
+ render();
+ return{fname,go};
+})();
+
+/* ===== desktop right-click menu, taskbar previews, Wi-Fi panel ===== */
+(function(){
+ const desk=document.getElementById("desktop"),osEl=document.getElementById("os");
+ /* --- context menu --- */
+ const cm=document.createElement("div");cm.id="ctxmenu";cm.setAttribute("role","menu");cm.hidden=true;osEl.append(cm);
+ const WALL=["aurore","nuit","aube"];let wall=0;try{wall=Math.max(0,WALL.indexOf(localStorage.getItem("vigie-wall")))}catch(_){}
+ const setWall=i=>{wall=i;WALL.forEach(w=>osEl.classList.remove("wall-"+w));osEl.classList.add("wall-"+WALL[i]);try{localStorage.setItem("vigie-wall",WALL[i])}catch(_){}};setWall(wall);
+ let size="m";
+ const item=(act,label,{sub,dis,chk}={})=>`<button type="button" role="menuitem" data-cm="${act}"${dis?" disabled":""}${sub?' aria-haspopup="true"':""}><i>${chk?"•":""}</i><span>${label}</span>${sub?"<em>›</em>":""}</button>`;
+ function deskMenu(){return `<div class="cm-sub">${item("view","Affichage",{sub:1})}<div class="cm-pop">${item("size-l","Grandes icônes",{chk:size==="l"})}${item("size-m","Icônes moyennes",{chk:size==="m"})}${item("size-s","Petites icônes",{chk:size==="s"})}</div></div>
+  <div class="cm-sub">${item("sort","Trier par",{sub:1})}<div class="cm-pop">${item("sort-name","Nom")}${item("sort-type","Type d’élément")}${item("sort-orig","Ordre d’origine")}</div></div>
+  ${item("refresh","Actualiser")}<hr>
+  <div class="cm-sub">${item("new","Nouveau",{sub:1})}<div class="cm-pop">${item("x","Dossier",{dis:1})}${item("x","Document texte",{dis:1})}</div></div><hr>
+  ${item("wall","Changer de fond d’écran")}${item("theme",document.documentElement.classList.contains("dark")?"Passer en mode clair":"Passer en mode sombre")}${item("plain","Accès direct (sans simulation)")}<hr>
+  ${item("about","Propriétés de Vigie")}`}
+ function show(html,x,y){cm.innerHTML=html;cm.hidden=false;const r=osEl.getBoundingClientRect(),w=cm.offsetWidth,h=cm.offsetHeight;
+  cm.style.left=Math.min(x,r.width-w-6)+"px";cm.style.top=Math.min(y,r.height-h-6)+"px";cm.classList.toggle("flip",x+w*2>r.width);const f=cm.querySelector("button:not([disabled])");if(f)f.focus({preventScroll:true})}
+ const hide=()=>{cm.hidden=true};
+ desk.addEventListener("contextmenu",e=>{
+  if(e.target.closest(".xwin"))return;e.preventDefault();
+  const ic=e.target.closest(".icon");
+  if(ic){desk.querySelectorAll(".icon").forEach(i=>i.classList.toggle("sel",i===ic));cm.dataset.target=ic.dataset.open;show(item("openicon","<b>Ouvrir</b>")+"<hr>"+item("about","Propriétés de Vigie"),e.clientX,e.clientY);return}
+  show(deskMenu(),e.clientX,e.clientY)});
+ const ul=desk.querySelector(".icons"),orig=[...ul.children];
+ cm.addEventListener("click",e=>{const b=e.target.closest("[data-cm]");if(!b||b.disabled)return;const k=b.dataset.cm;
+  if(b.getAttribute("aria-haspopup"))return;
+  hide();
+  if(k==="openicon")openApp(cm.dataset.target);
+  else if(k.startsWith("size-")){size=k.slice(5);desk.classList.remove("ic-l","ic-m","ic-s");desk.classList.add("ic-"+size)}
+  else if(k==="sort-name")[...ul.children].sort((a,b)=>a.textContent.localeCompare(b.textContent,"fr")).forEach(li=>ul.append(li));
+  else if(k==="sort-type"){const kind=li=>{const o=li.querySelector(".icon").dataset.open;return ["game","browser","chrono","matrice","photos"].includes(o)?0:["corpus","coulisses"].includes(o)?1:2};[...ul.children].sort((a,b)=>kind(a)-kind(b)||a.textContent.localeCompare(b.textContent,"fr")).forEach(li=>ul.append(li))}
+  else if(k==="sort-orig")orig.forEach(li=>ul.append(li));
+  else if(k==="refresh"){ul.style.opacity="0";setTimeout(()=>{ul.style.opacity=""},140)}
+  else if(k==="wall")setWall((wall+1)%WALL.length);
+  else if(k==="theme")document.getElementById("themebtn").click();
+  else if(k==="plain")openPlain();
+  else if(k==="about")about();
+ });
+ cm.addEventListener("keydown",e=>{const bs=[...cm.querySelectorAll(":scope > button:not([disabled]), :scope > .cm-sub > button")];const i=bs.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"){e.preventDefault();bs[(i+1)%bs.length].focus()}if(e.key==="ArrowUp"){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}
+  if(e.key==="ArrowRight"){const p=document.activeElement.parentElement.querySelector(".cm-pop button:not([disabled])");if(p){p.parentElement.parentElement.classList.add("open");p.focus()}}
+  if(e.key==="ArrowLeft"){const s=document.activeElement.closest(".cm-sub");if(s){s.classList.remove("open");s.firstElementChild.focus()}}
+  if(e.key==="Escape")hide()});
+ document.addEventListener("pointerdown",e=>{if(!e.target.closest("#ctxmenu"))hide()},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+ /* --- about Vigie --- */
+ function about(){let d=document.getElementById("aboutbox");
+  if(!d){d=document.createElement("div");d.id="aboutbox";d.setAttribute("role","dialog");d.setAttribute("aria-label","À propos de Vigie");
+   d.innerHTML=`<div class="ab-card">${ICONS.start}<h3>Vigie</h3><p class="ab-v">Édition Rédaction · 2026</p><p>Vigie est un système imaginaire, créé pour présenter notre enquête : son logo, ses icônes, son fond d’écran, ses curseurs et ses sons sont des créations originales.</p><p>Enquête de Jade Bourdin, Lauryne Marchandise et Cécile Riotte · BUT INO3A, IUT Bordeaux Montaigne.</p><p class="ab-v">Inès est un personnage de mise en scène ; tous les faits viennent de notre enquête.</p><button type="button" class="pl-back" data-abclose>OK</button></div>`;
+   osEl.append(d);d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-abclose]"))d.hidden=true})}
+  d.hidden=false;d.querySelector("[data-abclose]").focus()}
+
+ /* --- taskbar previews --- */
+ const pv=document.createElement("div");pv.id="tprev";pv.hidden=true;osEl.append(pv);let pvT=0,pvH=0,pvId=null;
+ function preview(btn){
+  const id=btn.dataset.open||btn.dataset.task;const w=win(id);if(!w)return;pvId=id;
+  const title=(w.querySelector(".xt")||{}).textContent||APPS[id]||"";
+  let body="";
+  if(!w.hidden&&w.offsetWidth){const c=w.cloneNode(true);c.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));c.removeAttribute("id");c.classList.remove("opening");
+   const s=Math.min(240/w.offsetWidth,140/w.offsetHeight);c.style.cssText=`position:absolute;left:0;top:0;width:${w.offsetWidth}px;height:${w.offsetHeight}px;transform:scale(${s});transform-origin:0 0;pointer-events:none`;
+   body=`<div class="tp-shot" style="width:${Math.round(w.offsetWidth*s)}px;height:${Math.round(w.offsetHeight*s)}px"></div>`;pv.innerHTML=`<div class="tp-t">${ICONS[APPIC[id]]||""}<span>${esc(title)}</span></div>${body}`;pv.querySelector(".tp-shot").append(c)}
+  else pv.innerHTML=`<div class="tp-t">${ICONS[APPIC[id]]||""}<span>${esc(title)}</span></div><div class="tp-min">Fenêtre réduite</div>`;
+  pv.hidden=false;const r=btn.getBoundingClientRect(),o=osEl.getBoundingClientRect();
+  pv.style.left=Math.max(6,Math.min(r.left+r.width/2-pv.offsetWidth/2-o.left,o.width-pv.offsetWidth-6))+"px";pv.style.bottom=(o.bottom-r.top+10)+"px";
+ }
+ const tb=document.getElementById("taskbar");
+ tb.addEventListener("mouseover",e=>{if(matchMedia("(hover: none)").matches)return;const b=e.target.closest(".ql.run,.task:not(.pinned)");if(!b)return;clearTimeout(pvH);clearTimeout(pvT);pvT=setTimeout(()=>preview(b),pv.hidden?380:60)});
+ tb.addEventListener("mouseout",e=>{const b=e.target.closest(".ql,.task");if(!b||b.contains(e.relatedTarget))return;clearTimeout(pvT);pvH=setTimeout(()=>{pv.hidden=true},220)});
+ pv.addEventListener("mouseenter",()=>clearTimeout(pvH));pv.addEventListener("mouseleave",()=>{pvH=setTimeout(()=>{pv.hidden=true},200)});
+ pv.addEventListener("click",()=>{if(pvId)openApp(pvId);pv.hidden=true});
+ tb.addEventListener("pointerdown",()=>{clearTimeout(pvT);pv.hidden=true});
+
+ /* --- Wi-Fi panel --- */
+ const wb=document.getElementById("wifibtn"),wp=document.getElementById("wifipanel");if(!wb||!wp)return;
+ const NETS=[["Redaction_5G","Sécurisé"],["Bureau_Invites","Ouvert"],["Studio_Montage","Sécurisé"],["Imprimante_3e_etage","Sécurisé"]];
+ const NET={on:true,plane:false,cur:"Redaction_5G",busy:null};window.NET=NET;
+ const offline=()=>!NET.on||NET.plane||!NET.cur;
+ function paint(){
+  wb.classList.toggle("off",offline());wb.title=offline()?"Aucune connexion Internet":`${NET.cur} · Accès Internet`;
+  wp.innerHTML=`<h4>Réseau et Internet</h4>
+   <div class="wf-tog"><button type="button" data-wf="wifi" class="${NET.on&&!NET.plane?"on":""}" aria-pressed="${NET.on&&!NET.plane}">${ICONS.net}<span>Wi-Fi</span></button><button type="button" data-wf="plane" class="${NET.plane?"on":""}" aria-pressed="${NET.plane}"><b>✈</b><span>Mode avion</span></button></div>
+   ${NET.on&&!NET.plane?`<ul class="wf-list">${NETS.map(([n,s])=>`<li class="${NET.cur===n?"cur":""}"><button type="button" data-wfnet="${n}">${ICONS.net}<span><b>${n}</b><small>${NET.busy===n?"Connexion…":NET.cur===n?"Connecté, "+s.toLowerCase():s}</small></span></button>${NET.cur===n?'<button type="button" class="wf-dis" data-wf="disc">Déconnecter</button>':""}</li>`).join("")}</ul>`:`<p class="wf-off">${NET.plane?"Le mode avion est activé.":"Le Wi-Fi est désactivé."}</p>`}
+   <p class="wf-note">Réseaux fictifs, pour la mise en scène.</p>`;
+ }
+ const refreshBrowser=()=>{if(typeof BR!=="undefined"&&BR.pos>=0)brRender(BR.hist[BR.pos])};
+ wb.addEventListener("click",e=>{e.stopPropagation();paint();wp.hidden=!wp.hidden;document.getElementById("ncenter").hidden=true});
+ wp.addEventListener("click",e=>{e.stopPropagation();const t=e.target.closest("[data-wf]"),n=e.target.closest("[data-wfnet]");
+  if(t){const k=t.dataset.wf;if(k==="wifi"){if(NET.plane){NET.plane=false;NET.on=true}else NET.on=!NET.on}else if(k==="plane")NET.plane=!NET.plane;else if(k==="disc")NET.cur=null;paint();refreshBrowser();return}
+  if(n&&NET.cur!==n.dataset.wfnet){NET.busy=n.dataset.wfnet;paint();setTimeout(()=>{NET.cur=NET.busy;NET.busy=null;paint();refreshBrowser()},reduce?0:900)}});
+ document.addEventListener("click",e=>{if(!e.target.closest("#wifipanel,#wifibtn"))wp.hidden=true});
+ document.addEventListener("click",e=>{if(e.target.closest("[data-wifi-on]")){NET.on=true;NET.plane=false;if(!NET.cur)NET.cur="Redaction_5G";paint();refreshBrowser()}});
+ const _br=brRender;brRender=function(pg){if(!offline())return _br(pg);
+  const v=$("#brview");$("#brurl").value=pg.addr;$("#brtitle").textContent="Aucune connexion – Orbite";$("#brstatus").textContent="Hors connexion";
+  v.innerHTML=`<div class="err"><h2>Vous n’êtes pas connecté</h2><p>${NET.plane?"Le mode avion est activé.":!NET.on?"Le Wi-Fi est désactivé.":"Vous n’êtes connecté à aucun réseau."} Orbite ne peut pas afficher cette page.</p><p><button type="button" class="btn" data-wifi-on>Se reconnecter</button></p></div>`};
+ paint();
+})();
 
 /* ===== Vigie sounds: synthesised in the browser (no recorded system sounds), off with one click ===== */
 const SND=(()=>{

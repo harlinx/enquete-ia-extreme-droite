@@ -23,7 +23,7 @@ Le site simule l'ordinateur d'une journaliste (« Vigie », système inventé po
 - **Navigateur Orbite** : les sources du corpus et les reconstitutions des pages consultées, avec le lien vers la page d'origine ou son archive.
 - **L'enquête** : le texte complet de la production d'enquête, en lecture linéaire.
 - **Les coulisses** : démarche, étapes, choix de méthode et choix éthiques, usage d'une IA conversationnelle, difficultés, limites, et ce qui est établi, probable, possible ou inconnu.
-- **Corpus** : les pièces numérotées, classées par cas, avec leur source ou leur archive, et l'export CSV.
+- **Corpus** : un explorateur de fichiers, avec un dossier par cas et un fichier par pièce. Les fichiers sont nommés selon la convention `P` + numéro, type, source, date et extension (`.png` capture, `.url` lien, `.txt` fiche sans lien public), par exemple `P16_post-x_bobstroudsnr_2026-10-19_1320.png`. Le volet « Propriétés » affiche les métadonnées de chaque pièce, et l'export CSV est disponible.
 - **Matrice de preuve** : chaque conclusion, son niveau de certitude, les pièces qui la soutiennent et ce qui manque.
 - **Chronologie** : toutes les pièces datées, dans l'ordre ; les 48 heures clés sont datées à la minute.
 - **Documentation** : README, dictionnaire des champs, numérotation, provenance et transformations des images, versions.
@@ -31,6 +31,8 @@ Le site simule l'ordinateur d'une journaliste (« Vigie », système inventé po
 - **Carnet** : les pièces ouvertes pendant le jeu.
 - **mentions-legales.txt** : les mentions légales.
 - **Corbeille** : les numéros 32 à 44, retirés lors du tri.
+
+Le bureau a aussi un menu clic droit (affichage, tri, fond d'écran, propriétés de Vigie), des aperçus des fenêtres au survol de la barre des tâches et un panneau Wi-Fi avec des réseaux fictifs.
 
 **Accès direct** : depuis l'écran de verrouillage, l'animation de démarrage ou le menu démarrer, tout le contenu s'affiche sur une seule page, sans simulation, lisible au clavier et par les lecteurs d'écran.
 
