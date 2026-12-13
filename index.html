@@ -508,7 +508,7 @@ GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francis
    <span class="tchev" title="Afficher les icônes cachées" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 10l4-4 4 4"/></svg></span>
    <span class="rel" title="Fiabilité de vos arbitrages avant publication"><svg viewBox="0 0 16 16"><path d="M8 1l6 2.5v4C14 11 11.5 13.8 8 15 4.5 13.8 2 11 2 7.5v-4z" fill="#6be36b" stroke="#fff" stroke-width="1"/><path d="M5 8l2 2 4-4" fill="none" stroke="#14501a" stroke-width="1.6"/></svg><span class="bar"><i id="relbar" style="width:100%"></i></span></span>
    <button type="button" data-act="fs" hidden title="Plein écran"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
-   <button id="sndbtn" type="button" aria-label="Sons de l’interface"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#fff"/><path d="M11 5.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5M12.8 3.8c1.5 1.2 2.2 2.6 2.2 4.2s-.7 3-2.2 4.2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></button>
+   <span id="batt" class="batt" role="img" aria-label="Batterie"><i class="bshell"><i class="blevel"></i></i><b class="bbolt" aria-hidden="true"></b></span><button id="sndbtn" type="button" aria-label="Sons de l’interface"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#fff"/><path d="M11 5.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5M12.8 3.8c1.5 1.2 2.2 2.6 2.2 4.2s-.7 3-2.2 4.2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></button>
    <span class="tico" title="Accès Internet" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"><path d="M1.5 6.2a9.5 9.5 0 0 1 13 0M3.7 8.6a6.3 6.3 0 0 1 8.6 0M5.9 11a3.1 3.1 0 0 1 4.2 0"/><circle cx="8" cy="13.2" r=".9" fill="#fff" stroke="none"/></svg></span>
    <span class="tclock"><span id="clock">23:41</span><small id="tdate"></small></span>
    <button id="themebtn" type="button" title="Mode clair / sombre" aria-label="Basculer le mode clair ou sombre"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
@@ -1182,6 +1182,17 @@ const SND=(()=>{
  /* unknown address in Orbite */
  const bv=document.getElementById("brview");
  if(bv)new MutationObserver(()=>{if(bv.querySelector(".err"))SND.play("error")}).observe(bv,{childList:true});
+})();
+
+/* ===== battery (for immersion): the device's real level when the browser gives it, otherwise a slow story drain ===== */
+(function(){
+ const el=document.getElementById("batt");if(!el)return;const lv=el.querySelector(".blevel");
+ function show(pct,charging){pct=Math.max(1,Math.min(100,Math.round(pct)));lv.style.width=pct+"%";
+  el.classList.toggle("low",pct<=20&&!charging);el.classList.toggle("chg",!!charging);
+  const t=`Batterie : ${pct} %${charging?" (en charge)":""}`;el.title=t;el.setAttribute("aria-label",t)}
+ let pct=78;show(pct,false);
+ const drain=setInterval(()=>{pct=Math.max(12,pct-1);show(pct,false)},240000);
+ try{if(navigator.getBattery)navigator.getBattery().then(b=>{clearInterval(drain);const u=()=>show(b.level*100,b.charging);u();b.addEventListener("levelchange",u);b.addEventListener("chargingchange",u)}).catch(()=>{})}catch(_){}
 })();
 
 </script>
