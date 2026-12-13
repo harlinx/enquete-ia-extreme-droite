@@ -42,7 +42,7 @@ Chaque pièce porte un numéro unique et stable. Les numéros 32 à 44 correspon
 
 Champs de `corpus.csv` (décrits dans la page « Documentation » du site) : `N°`, `Titre`, `Type`, `Cas`, `Date`, `Rôle`, `Valeur probante`, `Source / archive`, `Accès`.
 
-Les comptes de particuliers sont anonymisés (comptes A, B, C, E, F, G) : leurs liens sont conservés dans le corpus de travail du groupe et ne sont pas publiés. Le visage de la femme du Franprix est flouté.
+Les comptes de particuliers sont anonymisés (comptes A, B, C, E, F, G) : leurs liens sont conservés dans le corpus de travail du groupe et dans une annexe confidentielle remise à l'enseignant, et ne sont pas publiés. Le visage de la femme du Franprix est flouté.
 
 ## Versions
 
