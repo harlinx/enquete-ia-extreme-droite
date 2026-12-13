@@ -1389,3 +1389,12 @@ html.dark .fx-search svg *{stroke:#ddd}
  .fx-crumb button{font-size:0!important;gap:0}
  .fx-search{flex:0 0 7.5rem}
 }
+/* the dock never runs under the tray, whatever the number of open windows */
+@media(min-width:901px){
+ #taskbar{grid-template-columns:minmax(2.8rem,1fr) minmax(0,auto) minmax(max-content,1fr)}
+ .tcenter{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+ .tcenter::-webkit-scrollbar{display:none}
+ #tray{min-width:max-content}
+}
+@media(min-width:901px){#taskbar{column-gap:.5rem}}
+@media(min-width:901px) and (max-width:1250px){#tsearch{width:10.5rem}#tray{gap:.3rem}}
