@@ -1218,3 +1218,10 @@ button[disabled]{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.or
 /* more air between time and date */
 .lockclock span{margin-top:1rem}
 .tclock{gap:.18rem;line-height:1}
+#sndbtn{position:relative;width:2.1rem;height:2.1rem;border-radius:.5rem}
+#sndbtn:hover{background:rgba(127,127,127,.18)}
+#sndbtn svg{width:1.05rem;height:1.05rem}
+#sndbtn svg path[fill="#fff"]{fill:currentColor}
+#sndbtn.off svg path:not([fill]){opacity:0}
+#sndbtn.off::after{content:"";position:absolute;left:25%;right:25%;top:50%;height:2px;background:currentColor;transform:rotate(-40deg);border-radius:2px}
+@media(max-width:900px){#tray #sndbtn{display:grid}}

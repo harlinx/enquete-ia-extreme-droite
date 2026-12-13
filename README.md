@@ -46,4 +46,4 @@ Les comptes de particuliers sont anonymisés (comptes A, B, C, E, F, G) : leurs 
 
 Site en plusieurs pages, puis récit continu, puis enquête interactive avec Inès, puis simulation d'ordinateur « Vigie ». Le contenu de l'enquête est resté le même ; seules la présentation et la navigation ont changé. Chaque modification est enregistrée dans l'historique des commits de ce dépôt.
 
-Le logo, les icônes, le fond d'écran et les curseurs de Vigie sont des dessins originaux ; ils ne reprennent aucun élément d'un système d'exploitation existant.
+Le logo, les icônes, le fond d'écran, les curseurs et les sons de Vigie sont des créations originales (les sons sont synthétisés par le navigateur) ; ils ne reprennent aucun élément d'un système d'exploitation existant. Les sons se coupent avec le bouton haut-parleur de la barre des tâches.

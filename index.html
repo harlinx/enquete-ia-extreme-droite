@@ -508,7 +508,7 @@ GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francis
    <span class="tchev" title="Afficher les icônes cachées" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 10l4-4 4 4"/></svg></span>
    <span class="rel" title="Fiabilité de vos arbitrages avant publication"><svg viewBox="0 0 16 16"><path d="M8 1l6 2.5v4C14 11 11.5 13.8 8 15 4.5 13.8 2 11 2 7.5v-4z" fill="#6be36b" stroke="#fff" stroke-width="1"/><path d="M5 8l2 2 4-4" fill="none" stroke="#14501a" stroke-width="1.6"/></svg><span class="bar"><i id="relbar" style="width:100%"></i></span></span>
    <button type="button" data-act="fs" hidden title="Plein écran"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
-   <span class="tico" title="Volume : 60 %" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#fff"/><path d="M11 5.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5M12.8 3.8c1.5 1.2 2.2 2.6 2.2 4.2s-.7 3-2.2 4.2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span>
+   <button id="sndbtn" type="button" aria-label="Sons de l’interface"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#fff"/><path d="M11 5.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5M12.8 3.8c1.5 1.2 2.2 2.6 2.2 4.2s-.7 3-2.2 4.2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></button>
    <span class="tico" title="Accès Internet" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"><path d="M1.5 6.2a9.5 9.5 0 0 1 13 0M3.7 8.6a6.3 6.3 0 0 1 8.6 0M5.9 11a3.1 3.1 0 0 1 4.2 0"/><circle cx="8" cy="13.2" r=".9" fill="#fff" stroke="none"/></svg></span>
    <span class="tclock"><span id="clock">23:41</span><small id="tdate"></small></span>
    <button id="themebtn" type="button" title="Mode clair / sombre" aria-label="Basculer le mode clair ou sombre"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
@@ -1107,6 +1107,82 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-plain]")){e.preventDefault();e.stopPropagation();openPlain();return}
  if(e.target.closest("[data-plainclose]")){const pl=document.getElementById("plain");pl.hidden=true;if(plainFrom==="lock"&&!loggedIn){$("#os").hidden=true;$("#login").hidden=false}}
 },true);
+
+/* ===== Vigie sounds: synthesised in the browser (no recorded system sounds), off with one click ===== */
+const SND=(()=>{
+ let ac=null,master=null,muted=false,booted=false;
+ try{muted=localStorage.getItem("vigie-sound")==="off"}catch(_){}
+ function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination)}if(ac.state==="suspended")ac.resume();return ac}
+ function tone(f,t0,dur,{type="sine",vol=.2,attack=.008,f2=null,dest=null}={}){
+  const a=ctx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t0+dur);
+  g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(vol,a.currentTime+t0+attack);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+dur);
+  o.connect(g);g.connect(dest||master);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+dur+.05)}
+ function noise(t0,dur,{vol=.15,freq=2500,q=.8}={}){
+  const a=ctx();if(!a)return;const n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2)*(Math.random()<.35?1:.3);
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;
+  s.connect(f);f.connect(g);g.connect(master);s.start(a.currentTime+t0)}
+ const S={
+  startup(){ // a soft rising chord as the eye opens
+   const a=ctx();if(!a)return;const rv=a.createGain();rv.gain.value=1;rv.connect(master);
+   [[261.63,0],[392,.12],[523.25,.24],[659.25,.36],[783.99,.5]].forEach(([f,t])=>{tone(f,t,2.6-t,{type:"sine",vol:.11,attack:.25,dest:rv});tone(f*2,t,1.4-t*.5,{type:"triangle",vol:.025,attack:.3,dest:rv})});
+   tone(130.81,0,2.8,{vol:.08,attack:.4,dest:rv})},
+  login(){tone(659.25,0,.35,{vol:.12});tone(987.77,.09,.5,{vol:.1})},
+  logout(){tone(783.99,0,.3,{vol:.1});tone(523.25,.1,.5,{vol:.1})},
+  click(){tone(1800,0,.035,{type:"square",vol:.035,attack:.001});noise(0,.02,{vol:.05,freq:4000,q:2})},
+  open(){tone(420,0,.16,{type:"sine",vol:.09,f2:720,attack:.01})},
+  close(){tone(620,0,.14,{type:"sine",vol:.08,f2:360,attack:.005})},
+  min(){tone(520,0,.12,{vol:.06,f2:300})},
+  pop(){tone(880,0,.09,{vol:.08,f2:1320,attack:.004})},
+  sent(){tone(1100,0,.08,{vol:.06,f2:700,attack:.003})},
+  notify(){tone(1046.5,0,.22,{type:"triangle",vol:.12});tone(1396.9,.13,.35,{type:"triangle",vol:.11})},
+  done(){tone(783.99,0,.18,{type:"triangle",vol:.1});tone(1174.66,.08,.32,{type:"triangle",vol:.1})},
+  verdict(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.11,.6,{type:"triangle",vol:.09}))},
+  trash(){noise(0,.28,{vol:.22,freq:1800,q:.6});noise(.08,.2,{vol:.15,freq:3200,q:.9})},
+  error(){tone(196,0,.22,{type:"square",vol:.05});tone(185,.12,.25,{type:"square",vol:.05})}
+ };
+ let lastN=0;
+ return{play(k){if(muted||!S[k])return;if(k==="notify"){const t=Date.now();if(t-lastN<2500)return;lastN=t}try{S[k]()}catch(_){}},
+  get muted(){return muted},
+  toggle(){muted=!muted;try{localStorage.setItem("vigie-sound",muted?"off":"on")}catch(_){}if(!muted){ctx();S.click()}return muted},
+  unlock(){ctx()},booted:()=>booted,setBooted(){booted=true}};
+})();
+
+/* the first gesture during the start-up screen also plays the start-up sound */
+(function(){
+ const btn=document.getElementById("sndbtn");
+ const paint=()=>{if(!btn)return;btn.classList.toggle("off",SND.muted);btn.setAttribute("aria-pressed",String(!SND.muted));btn.title=SND.muted?"Sons coupés : cliquez pour les activer":"Sons activés : cliquez pour les couper"};
+ paint();if(btn)btn.addEventListener("click",()=>{SND.toggle();paint()});
+ document.addEventListener("pointerdown",e=>{
+  SND.unlock();
+  if(e.target.closest("[data-plain]"))return;
+  const boot=document.getElementById("boot");
+  if(!SND.booted()&&boot&&!boot.hidden){SND.setBooted();SND.play("startup");return}
+  if(e.target.closest('[data-act="login"]')){if(!SND.booted()){SND.setBooted();SND.play("startup")}else SND.play("login");return}
+  if(e.target.closest('[data-act="logout"]')){SND.play("logout");return}
+  if(e.target.closest(".icon,.ql,.task,#startbtn,.mi,.chip,.brb,#notifbtn,#themebtn,#helpbtn"))SND.play("click");
+ },true);
+ /* windows */
+ const _o=openApp;openApp=function(id){const was=win(id).hidden;_o(id);if(was&&!document.getElementById("plain")?.offsetParent)SND.play(id==="bin"?"trash":"open")};
+ const _c=closeApp;closeApp=function(id){const w=win(id);if(!w.hidden)SND.play("close");_c(id)};
+ const _m=minApp;minApp=function(id){if(!win(id).hidden)SND.play("min");_m(id)};
+ /* Inès: a soft pop in front, a notification when the messenger is behind */
+ const _n=notifyGame;notifyGame=function(m){if(gameBehind())SND.play("notify");_n(m)};
+ const chatEl=document.getElementById("chat");
+ if(chatEl)new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(!(n instanceof HTMLElement))continue;
+   if(n.classList.contains("msg")&&!n.querySelector(".typing")){if(n.classList.contains("me"))SND.play("sent");else if(!gameBehind())SND.play("pop")}}}).observe(chatEl,{childList:true});
+ const bal=document.getElementById("balloon");
+ if(bal)new MutationObserver(()=>{if(!bal.hidden)SND.play("notify")}).observe(bal,{attributes:true,attributeFilter:["hidden"]});
+ /* objectives ticked, final verdict */
+ const mis=document.getElementById("mission");const okSeen=new Set();
+ if(mis)new MutationObserver(()=>{let fresh=false;mis.querySelectorAll("li.ok").forEach(li=>{const k=(li.querySelector(".q")||li).textContent.trim();if(!okSeen.has(k)){okSeen.add(k);fresh=true}});if(fresh)SND.play("done")}).observe(mis,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+ const ver=document.getElementById("verdict");
+ if(ver)new MutationObserver(()=>{if(ver.textContent.trim())SND.play("verdict")}).observe(ver,{childList:true,characterData:true,subtree:true});
+ /* unknown address in Orbite */
+ const bv=document.getElementById("brview");
+ if(bv)new MutationObserver(()=>{if(bv.querySelector(".err"))SND.play("error")}).observe(bv,{childList:true});
+})();
 
 </script>
 </body>
