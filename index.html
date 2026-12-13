@@ -1304,8 +1304,7 @@ const FX=(()=>{
   wb.classList.toggle("off",offline());wb.title=offline()?"Aucune connexion Internet":`${NET.cur} · Accès Internet`;
   wp.innerHTML=`<h4>Réseau et Internet</h4>
    <div class="wf-tog"><button type="button" data-wf="wifi" class="${NET.on&&!NET.plane?"on":""}" aria-pressed="${NET.on&&!NET.plane}">${ICONS.net}<span>Wi-Fi</span></button><button type="button" data-wf="plane" class="${NET.plane?"on":""}" aria-pressed="${NET.plane}"><b>✈</b><span>Mode avion</span></button></div>
-   ${NET.on&&!NET.plane?`<ul class="wf-list">${NETS.map(([n,s])=>`<li class="${NET.cur===n?"cur":""}"><button type="button" data-wfnet="${n}">${ICONS.net}<span><b>${n}</b><small>${NET.busy===n?"Connexion…":NET.cur===n?"Connecté, "+s.toLowerCase():s}</small></span></button>${NET.cur===n?'<button type="button" class="wf-dis" data-wf="disc">Déconnecter</button>':""}</li>`).join("")}</ul>`:`<p class="wf-off">${NET.plane?"Le mode avion est activé.":"Le Wi-Fi est désactivé."}</p>`}
-   <p class="wf-note">Réseaux fictifs, pour la mise en scène.</p>`;
+   ${NET.on&&!NET.plane?`<ul class="wf-list">${NETS.map(([n,s])=>`<li class="${NET.cur===n?"cur":""}"><button type="button" data-wfnet="${n}">${ICONS.net}<span><b>${n}</b><small>${NET.busy===n?"Connexion…":NET.cur===n?"Connecté, "+s.toLowerCase():s}</small></span></button>${NET.cur===n?'<button type="button" class="wf-dis" data-wf="disc">Déconnecter</button>':""}</li>`).join("")}</ul>`:`<p class="wf-off">${NET.plane?"Le mode avion est activé.":"Le Wi-Fi est désactivé."}</p>`}`;
  }
  const refreshBrowser=()=>{if(typeof BR!=="undefined"&&BR.pos>=0)brRender(BR.hist[BR.pos])};
  wb.addEventListener("click",e=>{e.stopPropagation();paint();wp.hidden=!wp.hidden;document.getElementById("ncenter").hidden=true});
