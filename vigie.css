@@ -1404,3 +1404,6 @@ html.dark .fx-search svg *{stroke:#ddd}
 #os .ends h4{color:var(--txt)!important}
 #os .ends p{color:var(--mut)!important}
 #os .mx p.m0{margin:0;font-size:inherit;line-height:inherit;color:inherit}
+/* images sit at their own size, centred, with no empty band beside them */
+#os #chat .res img,#os #chat .att img,#os .webpage img{width:auto!important;max-width:min(100%,37.5rem);height:auto!important;max-height:56vh;object-fit:contain;object-position:center;display:block;margin:.4rem auto .8rem}
+#os .webpage .duo img,#os #chat .res .duo img{max-width:100%;max-height:46vh}
