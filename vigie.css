@@ -1398,3 +1398,8 @@ html.dark .fx-search svg *{stroke:#ddd}
 }
 @media(min-width:901px){#taskbar{column-gap:.5rem}}
 @media(min-width:901px) and (max-width:1250px){#tsearch{width:10.5rem}#tray{gap:.3rem}}
+/* conclusion grid of the published article, readable in both themes */
+#os .ends{gap:1px;background:var(--line);border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+#os .ends>div{background:var(--surf);color:var(--txt)}
+#os .ends h4{color:var(--txt)!important}
+#os .ends p{color:var(--mut)!important}
